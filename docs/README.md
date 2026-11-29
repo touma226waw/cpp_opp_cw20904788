@@ -66,7 +66,7 @@ ros2 launch warehouse_dispatch warehouse_demo.launch.py
 
 `warehouse_demo.launch.py` 会同时启动 `dispatcher` 与 `simulator`。`simulator` 每 300 ms 发布一个事件，六条事件发完后，`dispatcher` 收到 `WAIT 1` 会主动关闭，`simulator` 也会在随后的定时器回调中关闭，因此 `ros2 launch` 会自行结束，不需要手工按 Ctrl-C。
 
-本机（Windows）没有 ROS 2 运行环境，以上 ROS 命令未在本地实际执行；它们与 `ros2_ws/src/warehouse_dispatch` 的 CMake、节点和 launch 文件一一对应。
+以上 ROS 命令已在 VirtualBox 中的 Ubuntu（ROS 2 Jazzy）上实际执行（2026-11-29）：`colcon build` 成功，`ros2 launch` 的六条输出与第 4 节完全一致，`dispatcher` 与 `simulator` 均自行退出，无需手工 Ctrl-C。
 
 ## 4. ROS 2 预期输出对照
 

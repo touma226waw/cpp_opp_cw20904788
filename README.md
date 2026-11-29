@@ -120,7 +120,7 @@ AI 会话钩子的安装方式：`agent-session-commit install --pre-commit`，�
 
 ### 4.5 Q2 / ROS 2（`451b45dd`）
 
-确认 `ros2_ws/` 自初始提交起未被改动，Q2 的 simulator 与 dispatcher 是题目原有代码；并在干净目录中交叉验证 Q1、Q4、Q3 均通过，结论是当时只剩 Q5 文档；Q5 文档已在后续整理完成（见 4.7）。由于本机没有安装 WSL 发行版，ROS 2 图未在本地实际运行。
+确认 `ros2_ws/` 自初始提交起未被改动，Q2 的 simulator 与 dispatcher 是题目原有代码；并在干净目录中交叉验证 Q1、Q4、Q3 均通过，结论是当时只剩 Q5 文档；Q5 文档已在后续整理完成（见 4.7）。ROS 2 图后来已在 VirtualBox 的 Ubuntu + ROS 2 Jazzy 中实际跑通：`colcon build` 成功，`ros2 launch` 的六条输出与文档一致，两个节点自行退出。
 
 ### 4.6 环境与工具
 
@@ -128,13 +128,13 @@ AI 协助完成：AI 会话钩子的安装与排错、VS Code “Python 包装�
 
 ### 4.7 Q5 文档整理（本次会话）
 
-按题面第 5 节重写 `docs/README.md` 与 `docs/DESIGN.md`：前者补齐本地构建、Q4 调试、ROS 2 构建运行、六条输入/输出对照和三条故障排查；后者补齐命名空间职责、priority/stock 对比、状态转换表、Q4 复现与根因、修复前后记录和边界验证表。本地命令与输出按临时副本的构建结果核对；ROS 2 段因本机无 ROS 环境，按节点实现和题面事件整理，未实际跑图。
+按题面第 5 节重写 `docs/README.md` 与 `docs/DESIGN.md`：前者补齐本地构建、Q4 调试、ROS 2 构建运行、六条输入/输出对照和三条故障排查；后者补齐命名空间职责、priority/stock 对比、状态转换表、Q4 复现与根因、修复前后记录和边界验证表。本地命令与输出按临时副本的构建结果核对；ROS 2 段最初按节点实现和题面事件整理，后已在 VirtualBox 的 Ubuntu + ROS 2 Jazzy 中实际跑通并核对六条输出。
 
 ## 5. 建议的处理
 
 | 建议 | 处理 | 原因 |
 |---|---|---|
-| 安装 WSL 2 + Ubuntu 22.04 以运行 ROS 2 | 未采纳 | 本机至今无 WSL 发行版；Q2 通过静态与构建验证即可确认，未实际运行 ROS 图 |
+| 安装 WSL 2 + Ubuntu 22.04 以运行 ROS 2 | 未采纳（改用 VirtualBox） | 本机无 WSL 发行版；已在 VirtualBox 的 Ubuntu + ROS 2 Jazzy 中实际运行，六条输出通过 |
 | 提权运行 ACL 修复脚本以恢复 `build/` 写入 | 拒绝 | 不愿让 AI 修改系统权限；改用 `%TEMP%` 下的独立构建目录验证 |
 | 清理 `workspace.json` 中失效的会话 ID | 未执行 | 超出“只做删除”的授权范围，未获同意 |
 | 在 VS Code 弹窗中“创建虚拟环境” | 未采纳 | 会另建 `.venv`，与已有的 `.venv-agent-session-commit` 重复 |
@@ -157,7 +157,7 @@ AI 协助完成：AI 会话钩子的安装与排错、VS Code “Python 包装�
 | 输入规范化 | 自写探针 | 61 项检查、0 失败（含多空格、制表符、全空白、大小写） |
 | 边界场景 | 自写探针 | 20 个场景全部通过（库存不足、恰好等于、忙碌站跳过、数量为 0/负、无空闲站、完成后库存不恢复） |
 
-Q5 文档重写后，又在全新临时副本中按 `docs/README.md` 的本地命令逐条执行：配置与串行构建通过，`public_tests`、`core_demo`、`debug_task` 退出码均为 0，`ctest` 为 `2/2`；补拷 `ros2_ws` 后 `python tools/validate_structure.py` 输出 `Structure OK`。ROS 2 命令因本机无 ROS 环境未实际执行。
+Q5 文档重写后，又在全新临时副本中按 `docs/README.md` 的本地命令逐条执行：配置与串行构建通过，`public_tests`、`core_demo`、`debug_task` 退出码均为 0，`ctest` 为 `2/2`；补拷 `ros2_ws` 后 `python tools/validate_structure.py` 输出 `Structure OK`。ROS 2 命令已在 VirtualBox 的 Ubuntu + ROS 2 Jazzy 中执行：`colcon build` 成功，六条输出与文档一致，两个节点自行退出。
 
 构建时若使用 `--parallel 4`，本机的 `mingw32-make` 会报 `invalid output sync mutex`（环境问题，非代码问题）；改为串行 `--parallel 1` 即可通过。
 
