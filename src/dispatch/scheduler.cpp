@@ -13,6 +13,14 @@ Scheduler::Scheduler(warehouse::Inventory& inventory,
     }
 }
 
+const warehouse::Inventory& Scheduler::inventory() const {
+    return inventory_;
+}
+
+const audit::Trace& Scheduler::trace() const {
+    return trace_;
+}
+
 DispatchDecision Scheduler::submit(const warehouse::Order& order) {
     //订单数量合法性）
     if (order.quantity <= 0) {
